@@ -4348,6 +4348,114 @@
     });
 
     renderAll();
-  </script>
+  </script> 
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    onSnapshot
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyBUiXD6MvJJ7qxoNu6328eXHu-wxX7nzzA",
+    authDomain: "perpus-d59df.firebaseapp.com",
+    projectId: "perpus-d59df",
+    storageBucket: "perpus-d59df.firebasestorage.app",
+    messagingSenderId: "596826877484",
+    appId: "1:596826877484:web:c981a92a8003cde57aab89",
+    measurementId: "G-HN47RH52NE"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const stateDocRef = doc(db, "perpustakaan_opac", "state_utama");
+
+  let isApplyingRemoteSnapshot = false;
+
+  function hasOpenModal() {
+    return Boolean(document.querySelector(".modal-backdrop.show"));
+  }
+
+  function normalizeRemoteState(raw = {}) {
+    const rawBooks = Array.isArray(raw.books) ? raw.books : DEFAULT_STATE.books;
+    const rawMembers = Array.isArray(raw.members) ? raw.members : DEFAULT_STATE.members;
+    const rawHistory = Array.isArray(raw.history) ? raw.history : DEFAULT_STATE.history;
+
+    return {
+      categories: Array.isArray(raw.categories)
+        ? raw.categories
+        : [...DEFAULT_STATE.categories],
+      staffAccounts:
+        Array.isArray(raw.staffAccounts) && raw.staffAccounts.length > 0
+          ? raw.staffAccounts
+          : [...DEFAULT_STATE.staffAccounts],
+      rules: { ...DEFAULT_STATE.rules, ...(raw.rules || {}) },
+      theme: mergeThemeSafely(raw.theme),
+      books: rawBooks.map(normalizeBook),
+      members: rawMembers.map(normalizeMember),
+      history: rawHistory.map(normalizeHistoryItem)
+    };
+  }
+
+  window.saveState = async function saveStateToCloud(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    if (isApplyingRemoteSnapshot) return;
+
+    try {
+      await setDoc(
+        stateDocRef,
+        {
+          ...data,
+          updatedAt: new Date().toISOString()
+        },
+        { merge: false }
+      );
+    } catch (err) {
+      console.error("Gagal menyinkronkan data ke Firestore:", err);
+    }
+  };
+
+  async function initRealtimeSync() {
+    try {
+      const snap = await getDoc(stateDocRef);
+      if (!snap.exists()) {
+        await setDoc(stateDocRef, {
+          ...state,
+          updatedAt: new Date().toISOString()
+        });
+      }
+    } catch (err) {
+      console.warn("Memakai cache lokal sementara, cek Firestore Database / Rules:", err);
+    }
+
+    onSnapshot(stateDocRef, (snapshot) => {
+      if (!snapshot.exists()) return;
+      const incoming = snapshot.data();
+
+      isApplyingRemoteSnapshot = true;
+      try {
+        state = normalizeRemoteState(incoming);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+        const slides = getSlidesList();
+        if (currentSlideIndex >= slides.length) {
+          currentSlideIndex = 0;
+        }
+
+        if (!hasOpenModal()) {
+          renderAll();
+        }
+      } finally {
+        isApplyingRemoteSnapshot = false;
+      }
+    });
+  }
+
+  initRealtimeSync();
+</script>
 </body>
 </html>
