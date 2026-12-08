@@ -114,9 +114,11 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: flex-end;
       gap: 0.5rem;
+      margin-left: auto;
     }
-
+    
     .badge-info {
       background: rgba(255, 255, 255, 0.18);
       padding: 0.35rem 0.75rem;
@@ -286,9 +288,11 @@
       }
     }
 
-    @media (max-width: 640px) {
-      .carousel-body {
-        grid-template-columns: 1fr;
+    @media (max-width: 720px) {
+      .header-right {
+        width: 100%;
+        justify-content: flex-end;
+        margin-left: 0;
       }
     }
 
@@ -983,6 +987,7 @@
         <button type="button" id="openLoginBtn" class="btn-light btn-sm">Login</button>
         <button type="button" id="logoutBtn" class="btn-reset btn-sm" style="display: none;">Logout</button>
       </div>
+    </div>
     </div>
   </header>
 
