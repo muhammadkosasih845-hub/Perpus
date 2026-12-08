@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OPAC & Sirkulasi Perpustakaan</title>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/epubjs/dist/epub.min.js"></script>
   <style>
     :root {
       --primary: #0f4c81;
@@ -1674,6 +1676,34 @@
     </div>
   </div>
 
+  <div id="ebookReaderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="readerBookTitle">
+    <div class="modal-card" style="max-width: 980px; width: 95vw; height: 88vh; display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+      <div style="background: #1e293b; color: #fff; padding: 0.85rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <div>
+          <strong id="readerBookTitle" style="font-size: 1.05rem; display: block;">Judul E-Book</strong>
+          <small id="readerBookMeta" style="font-size: 0.8rem; color: #cbd5e1;">Pengarang • Format Digital</small>
+        </div>
+        <div class="button-group" style="align-items: center;">
+          <button type="button" class="btn-reset btn-sm" onclick="toggleReaderFullscreen()">Layar Penuh</button>
+          <a id="readerExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-info btn-sm" style="text-decoration: none; display: inline-flex; align-items: center;">Buka di Tab Baru</a>
+          <button type="button" class="btn-danger btn-sm" onclick="closeEbookReader()">Tutup ✕</button>
+        </div>
+      </div>
+
+      <div id="readerContainer" style="flex: 1; background: #0f172a; position: relative; overflow: hidden; display: flex; flex-direction: column;">
+        <iframe id="ebookFrame" src="" style="width: 100%; height: 100%; border: none; display: none;" allow="fullscreen"></iframe>
+        <div id="epubWrapper" style="display: none; flex: 1; flex-direction: column; background: #f8fafc; height: 100%;">
+          <div id="epubViewerArea" style="flex: 1; width: 100%; overflow: hidden;"></div>
+          <div style="background: #1e293b; color: #fff; padding: 0.65rem 1.25rem; display: flex; justify-content: center; align-items: center; gap: 1rem; border-top: 1px solid #334155;">
+            <button type="button" class="btn-reset btn-sm" onclick="epubPrevPage()">‹ Halaman Sebelumnya</button>
+            <span id="epubStatusText" style="font-size: 0.82rem; color: #e2e8f0;">Siap memuat EPUB</span>
+            <button type="button" class="btn-reset btn-sm" onclick="epubNextPage()">Halaman Berikutnya ›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
   <div id="printArea" aria-hidden="true"></div>
 
   <footer>
@@ -2829,7 +2859,15 @@
 
     document.getElementById("bookFormatInput").addEventListener("change", toggleAddEbookFields);
     document.getElementById("editBookFormat").addEventListener("change", toggleEditEbookFields);
-
+    
+    let currentEpubBook = null;
+    let currentEpubRendition = null;
+    
+    function isEpubTarget(url) {
+      if (!url) return false;
+      const clean = String(url).split("?")[0].toLowerCase();
+      return clean.endsWith(".epub") || clean.startsWith("data:application/epub+zip");
+    }
     window.openEbook = function (bookId) {
       const book = state.books.find((b) => b.id === bookId);
       if (!book || book.format !== "Digital") return;
@@ -2843,9 +2881,91 @@
         alert("Tautan atau berkas buku digital belum tersedia untuk koleksi ini.");
         return;
       }
-      window.open(safeUrl, "_blank", "noopener,noreferrer");
+      const modal = document.getElementById("ebookReaderModal");
+      const frame = document.getElementById("ebookFrame");
+      const epubWrapper = document.getElementById("epubWrapper");
+      const epubViewerArea = document.getElementById("epubViewerArea");
+      const epubStatusText = document.getElementById("epubStatusText");
+      document.getElementById("readerBookTitle").textContent = book.title || "Judul E-Book";
+      document.getElementById("readerBookMeta").textContent =
+        `${book.author || "Tanpa Pengarang"} • ${book.category || "Umum"}`;
+      document.getElementById("readerExternalLink").href = safeUrl;
+      
+      if (currentEpubBook) {
+        currentEpubBook.destroy();
+        currentEpubBook = null;
+        currentEpubRendition = null;
+      }
+      epubViewerArea.innerHTML = "";
+      
+      if (isEpubTarget(safeUrl)) {
+        frame.style.display = "none";
+        frame.src = "";
+        epubWrapper.style.display = "flex";
+        epubStatusText.textContent = "Memuat berkas EPUB...";
+        modal.classList.add("show");
+        
+        currentEpubBook = ePub(safeUrl);
+        currentEpubRendition = currentEpubBook.renderTo("epubViewerArea", {
+          width: "100%",
+          height: "100%",
+          spread: "auto"
+        });
+        
+        currentEpubRendition.display().then(() => {
+          epubStatusText.textContent = "Gunakan tombol navigasi atau panah kiri/kanan";
+        }).catch(() => {
+          epubStatusText.textContent = "Gagal memuat EPUB (cek izin CORS tautan atau format berkas).";
+        });
+      } else {
+        epubWrapper.style.display = "none";
+        frame.style.display = "block";
+        frame.src = safeUrl;
+        modal.classList.add("show");
+      }
     };
-
+    
+    window.epubPrevPage = function () {
+      if (currentEpubRendition) currentEpubRendition.prev();
+    };
+    
+    window.epubNextPage = function () {
+      if (currentEpubRendition) currentEpubRendition.next();
+    };
+    
+    window.toggleReaderFullscreen = function () {
+      const modal = document.getElementById("ebookReaderModal");
+      if (!modal) return;
+      if (!document.fullscreenElement) {
+        modal.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    };
+    
+    window.closeEbookReader = function () {
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+      const modal = document.getElementById("ebookReaderModal");
+      const frame = document.getElementById("ebookFrame");
+      frame.src = "";
+      if (currentEpubBook) {
+        currentEpubBook.destroy();
+        currentEpubBook = null;
+        currentEpubRendition = null;
+      }
+      modal.classList.remove("show");
+    };
+    
+    document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("ebookReaderModal");
+      if (modal && modal.classList.contains("show") && currentEpubRendition) {
+        if (e.key === "ArrowLeft") window.epubPrevPage();
+        if (e.key === "ArrowRight") window.epubNextPage();
+      }
+    });
+    
     window.openEditBookModal = function (bookId) {
       if (!requireStaff()) return;
       const book = state.books.find((b) => b.id === bookId);
