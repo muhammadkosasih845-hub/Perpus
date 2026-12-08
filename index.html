@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OPAC &amp; Sirkulasi Perpustakaan</title>
+  <title>OPAC & Sirkulasi Perpustakaan</title>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
@@ -974,7 +974,7 @@
         </div>
         <div>
           <h1 id="headerTitle">Perpustakaan Digital</h1>
-          <p id="headerSubtitle">OPAC Katalog, Keanggotaan &amp; Sirkulasi Berbasis Web Statis</p>
+          <p id="headerSubtitle">OPAC Katalog, Keanggotaan & Sirkulasi Berbasis Web Statis</p>
         </div>
       </div>
       <div class="header-right">
@@ -989,7 +989,7 @@
   <main class="container">
     <div id="guestBanner" class="lock-banner">
       <span>
-        Selamat datang di <strong>OPAC Perpustakaan</strong>. Anda dapat menelusuri koleksi fisik &amp; buku digital (E-Book), jumlah eksemplar, dan sampul buku di bawah ini. Anggota yang disetujui dapat membaca E-Book gratis tanpa mengurangi kuota 3 pinjaman. Klik <strong>Login</strong> untuk masuk sebagai <strong>Pustakawan</strong>, <strong>Anggota (NISN)</strong>, atau <strong>Daftar Baru</strong>.
+        Selamat datang di <strong>OPAC Perpustakaan</strong>. Anda dapat menelusuri koleksi fisik & buku digital (E-Book), jumlah eksemplar, dan sampul buku di bawah ini. Anggota yang disetujui dapat membaca E-Book gratis tanpa mengurangi kuota 3 pinjaman. Klik <strong>Login</strong> untuk masuk sebagai <strong>Pustakawan</strong>, <strong>Anggota (NISN)</strong>, atau <strong>Daftar Baru</strong>.
       </span>
       <button type="button" id="bannerLoginBtn" class="btn-primary btn-sm">Login / Daftar</button>
     </div>
@@ -1014,11 +1014,11 @@
     </section>
 
     <nav class="tabs" aria-label="Menu Utama">
-      <button type="button" class="tab-btn active" data-tab="katalog">Katalog OPAC &amp; Sirkulasi</button>
+      <button type="button" class="tab-btn active" data-tab="katalog">Katalog OPAC & Sirkulasi</button>
       <button type="button" class="tab-btn member-tab" id="myLoansTabBtn" data-tab="pinjaman-saya" style="display: none;">Pinjaman Saya</button>
       <button type="button" class="tab-btn staff-tab" data-tab="anggota" style="display: none;">Anggota</button>
-      <button type="button" class="tab-btn staff-tab" data-tab="riwayat" style="display: none;">Riwayat &amp; Denda</button>
-      <button type="button" class="tab-btn staff-tab" data-tab="pengaturan" style="display: none;">Akun, Aturan &amp; Data</button>
+      <button type="button" class="tab-btn staff-tab" data-tab="riwayat" style="display: none;">Riwayat & Denda</button>
+      <button type="button" class="tab-btn staff-tab" data-tab="pengaturan" style="display: none;">Akun, Aturan & Data</button>
     </nav>
 
     <div id="tab-katalog" class="tab-panel active">
@@ -1063,25 +1063,25 @@
       </section>
 
       <section class="panel staff-only">
-        <h2>Tambah Koleksi Baru (Fisik &amp; Buku Digital)</h2>
+        <h2>Tambah Koleksi Baru (Fisik & Buku Digital)</h2>
         <form id="addBookForm" class="form-grid">
           <input type="text" id="bookTitleInput" placeholder="Judul Koleksi *" required />
           <input type="text" id="bookAuthorInput" placeholder="Pengarang *" required />
           <input type="text" id="bookCallInput" placeholder="No. Panggil (mis. 025.3 RIN p)" required />
           <select id="bookCategoryInput" required></select>
-          
+          <div class="field-group">
             <label for="bookFormatInput">Format Koleksi *</label>
             <select id="bookFormatInput" required>
               <option value="Fisik">Buku Fisik</option>
               <option value="Digital">Buku Digital (E-Book)</option>
             </select>
           </div>
-          
+          <div class="field-group">
             <label for="bookCopiesInput">Jumlah Eksemplar *</label>
             <input type="number" id="bookCopiesInput" min="1" max="500" value="1" required />
           </div>
           <div class="field-group" style="grid-column: 1 / -1;">
-            <label for="bookSummaryInput">Ringkasan Buku (Ditampilkan di Slide OPAC &amp; Kartu Katalog)</label>
+            <label for="bookSummaryInput">Ringkasan Buku (Ditampilkan di Slide OPAC & Kartu Katalog)</label>
             <textarea id="bookSummaryInput" placeholder="Tulis ringkasan singkat isi buku atau biarkan kosong untuk ringkasan otomatis..."></textarea>
           </div>
           <div class="field-group" id="addEbookUrlGroup" style="display: none;">
@@ -1092,7 +1092,7 @@
             <label for="bookEbookFileInput">Berkas Digital / PDF / EPUB (Opsional)</label>
             <input type="file" id="bookEbookFileInput" accept=".pdf,.epub,.txt,.html,application/pdf" />
           </div>
-          
+          <div class="field-group">
             <label for="bookCoverFileInput">Gambar Sampul (Opsional)</label>
             <input type="file" id="bookCoverFileInput" accept="image/*" />
           </div>
@@ -1104,7 +1104,7 @@
 
       <section class="panel">
         <div class="actions-row">
-          <h2 style="margin-bottom: 0;">Katalog Koleksi &amp; Sampul Buku</h2>
+          <h2 style="margin-bottom: 0;">Katalog Koleksi & Sampul Buku</h2>
           <span class="notice" style="margin-top: 0;">Anggota disetujui dapat membaca E-Book langsung gratis tanpa mengurangi kuota 3 pinjaman.</span>
         </div>
         <div id="opacGrid" class="opac-grid"></div>
@@ -1123,7 +1123,7 @@
           <table>
             <thead>
               <tr>
-                <th>Judul &amp; No. Panggil</th>
+                <th>Judul & No. Panggil</th>
                 <th>Tanggal Pinjam</th>
                 <th>Jatuh Tempo</th>
                 <th>Status / Estimasi Denda</th>
@@ -1136,7 +1136,7 @@
 
       <section class="panel">
         <div class="actions-row">
-          <h2 style="margin-bottom: 0;">Riwayat Transaksi &amp; Denda Saya</h2>
+          <h2 style="margin-bottom: 0;">Riwayat Transaksi & Denda Saya</h2>
           <div class="button-group">
             <button type="button" id="exportMyHistoryCsvBtn" class="btn-primary btn-sm">Export CSV</button>
             <button type="button" id="exportMyHistoryXlsBtn" class="btn-accent btn-sm">Export XLS</button>
@@ -1148,7 +1148,7 @@
             <thead>
               <tr>
                 <th>Koleksi</th>
-                <th>Status Dipinjam &amp; Dikembalikan</th>
+                <th>Status Dipinjam & Dikembalikan</th>
                 <th>Denda</th>
               </tr>
             </thead>
@@ -1164,7 +1164,7 @@
         <form id="addMemberForm" class="form-grid">
           <input type="text" id="memberCodeInput" placeholder="NISN (No. Anggota) *" required />
           <input type="text" id="memberNameInput" placeholder="Nama Lengkap *" required />
-          <input type="text" id="memberClassInput" placeholder="Kelas (mis. X MIPA 1) *" required />
+          <input type="text" id="memberClassInput" placeholder="Kelas (mis. X IPA 1) *" required />
           <select id="memberTypeInput" required>
             <option value="Siswa / Mahasiswa">Siswa / Mahasiswa</option>
             <option value="Dosen / Guru">Dosen / Guru</option>
@@ -1183,7 +1183,7 @@
       </section>
 
       <section class="panel">
-        <h2>Daftar Anggota Perpustakaan &amp; Konfirmasi Syarat</h2>
+        <h2>Daftar Anggota Perpustakaan & Konfirmasi Syarat</h2>
         <div class="member-search-bar">
           <input
             type="text"
@@ -1215,7 +1215,7 @@
     <div id="tab-riwayat" class="tab-panel">
       <section class="panel">
         <div class="actions-row">
-          <h2 style="margin-bottom: 0;">Rekap Riwayat Peminjaman, Perpanjangan, Pengembalian &amp; Denda</h2>
+          <h2 style="margin-bottom: 0;">Rekap Riwayat Peminjaman, Perpanjangan, Pengembalian & Denda</h2>
           <div class="button-group">
             <button type="button" id="exportHistoryCsvBtn" class="btn-primary btn-sm staff-action">Export CSV</button>
             <button type="button" id="exportHistoryXlsBtn" class="btn-accent btn-sm staff-action">Export XLS</button>
@@ -1225,13 +1225,13 @@
         </div>
 
         <div class="history-filter-bar">
-          
+          <div class="field-group">
             <label for="historyClassFilter">Filter Kelas</label>
             <select id="historyClassFilter">
               <option value="ALL">Semua Kelas</option>
             </select>
           </div>
-          
+          <div class="field-group">
             <label for="historyCodeFilter">Filter NISN/No. Anggota</label>
             <input
               type="text"
@@ -1252,7 +1252,7 @@
                 <th>Nama Peminjam</th>
                 <th>Kelas</th>
                 <th>NISN/No. Anggota</th>
-                <th>Status Dipinjam &amp; Dikembalikan (Berdampingan)</th>
+                <th>Status Dipinjam & Dikembalikan (Berdampingan)</th>
                 <th>Denda</th>
               </tr>
             </thead>
@@ -1299,17 +1299,17 @@
       </section>
 
       <section class="panel staff-only">
-        <h2>Aturan Sirkulasi &amp; Denda Keterlambatan</h2>
+        <h2>Aturan Sirkulasi & Denda Keterlambatan</h2>
         <form id="rulesForm" class="form-grid">
-          
+          <div class="field-group">
             <label for="maxLoansInput">Maks. Pinjaman per Anggota (Buku)</label>
             <input type="number" id="maxLoansInput" min="1" max="20" required />
           </div>
-          
+          <div class="field-group">
             <label for="loanDaysInput">Lama Pinjam Bawaan (Hari)</label>
             <input type="number" id="loanDaysInput" min="1" max="365" required />
           </div>
-          
+          <div class="field-group">
             <label for="finePerDayInput">Tarif Denda per Hari (Rp)</label>
             <input type="number" id="finePerDayInput" min="0" step="500" required />
           </div>
@@ -1320,41 +1320,41 @@
       </section>
 
       <section class="panel staff-only">
-        <h2>Penyesuaian Logo, Background, Nama &amp; Tema</h2>
+        <h2>Penyesuaian Logo, Background, Nama & Tema</h2>
         <form id="themeForm" class="form-grid">
-          
+          <div class="field-group">
             <label for="libNameInput">Nama Perpustakaan</label>
             <input type="text" id="libNameInput" required />
           </div>
-          
+          <div class="field-group">
             <label for="libSubtitleInput">Deskripsi / Tagline</label>
             <input type="text" id="libSubtitleInput" required />
           </div>
-          
+          <div class="field-group">
             <label for="libLogoFileInput">Logo di Samping Judul (Opsional)</label>
             <input type="file" id="libLogoFileInput" accept="image/*" />
           </div>
-          
+          <div class="field-group">
             <label for="primaryColorInput">Warna Utama</label>
             <input type="color" id="primaryColorInput" value="#0f4c81" />
           </div>
-          
+          <div class="field-group">
             <label for="accentColorInput">Warna Aksen (Tombol Pinjam)</label>
             <input type="color" id="accentColorInput" value="#e67e22" />
           </div>
-          
+          <div class="field-group">
             <label for="pageBgColorInput">Warna Background Halaman</label>
             <input type="color" id="pageBgColorInput" value="#f4f7fa" />
           </div>
-          
+          <div class="field-group">
             <label for="pageBgFileInput">Unggah Gambar Background Halaman</label>
             <input type="file" id="pageBgFileInput" accept="image/*" />
           </div>
-          
+          <div class="field-group">
             <label for="pageBgUrlInput">Atau URL / CSS Gradient Background Halaman</label>
             <input type="text" id="pageBgUrlInput" placeholder="https://.../bg.jpg atau linear-gradient(...)" />
           </div>
-          
+          <div class="field-group">
             <label for="pageBgModeInput">Mode Tampilan Background Halaman</label>
             <select id="pageBgModeInput">
               <option value="cover">Penuh (Cover)</option>
@@ -1362,15 +1362,15 @@
               <option value="stretch">Sesuai Ukuran (Stretch)</option>
             </select>
           </div>
-          
+          <div class="field-group">
             <label for="cardAlphaInput">Kepekatan Panel (<span id="cardAlphaValue">96%</span>)</label>
             <input type="range" id="cardAlphaInput" min="0.75" max="1" step="0.01" value="0.96" />
           </div>
-          
+          <div class="field-group">
             <label for="headerBgFileInput">Unggah Gambar Background Header</label>
             <input type="file" id="headerBgFileInput" accept="image/*" />
           </div>
-          
+          <div class="field-group">
             <label for="headerBgUrlInput">Atau URL / CSS Gradient Header (Opsional)</label>
             <input type="text" id="headerBgUrlInput" placeholder="Kosongkan untuk gradasi warna tema" />
           </div>
@@ -1406,7 +1406,7 @@
       </section>
 
       <section class="panel staff-only">
-        <h2>Ekspor &amp; Impor Data (JSON &amp; CSV)</h2>
+        <h2>Ekspor & Impor Data (JSON & CSV)</h2>
         <div class="button-group">
           <button type="button" id="exportJsonBtn" class="btn-primary">Ekspor Backup (.JSON)</button>
           <button type="button" id="exportCsvBtn" class="btn-accent">Ekspor Koleksi (.CSV)</button>
@@ -1426,8 +1426,8 @@
       <p id="loanModalBookInfo">Pilih peminjam dan tentukan tanggal pinjam serta jatuh tempo melalui kalender.</p>
       <form id="loanForm" class="modal-stack">
         <input type="hidden" id="loanBookId" />
-        
-          <label for="loanMemberSelect">Pilih Anggota Terdaftar (NISN &amp; Kelas)</label>
+        <div class="field-group">
+          <label for="loanMemberSelect">Pilih Anggota Terdaftar (NISN & Kelas)</label>
           <select id="loanMemberSelect"></select>
         </div>
         <div class="field-group" id="loanCustomBorrowerGroup" style="display: none;">
@@ -1442,14 +1442,14 @@
           <label for="loanCustomCodeInput">NISN/No. Anggota Manual</label>
           <input type="text" id="loanCustomCodeInput" placeholder="Masukkan NISN atau No. Anggota..." />
         </div>
-        
+        <div class="field-group">
           <label for="loanStartDateInput">Tanggal Pinjam (Kalender) *</label>
           <div class="date-row">
             <input type="date" id="loanStartDateInput" required />
             <button type="button" id="loanStartTodayBtn" class="btn-reset btn-sm">Hari Ini</button>
           </div>
         </div>
-        
+        <div class="field-group">
           <label for="loanDueDateInput">Tanggal Jatuh Tempo (Kalender) *</label>
           <div class="date-row">
             <input type="date" id="loanDueDateInput" required />
@@ -1470,11 +1470,11 @@
       <p id="renewModalBookInfo">Pilih eksemplar yang dipinjam dan tentukan tanggal jatuh tempo baru melalui kalender.</p>
       <form id="renewForm" class="modal-stack">
         <input type="hidden" id="renewBookId" />
-        
+        <div class="field-group">
           <label for="renewLoanSelect">Eksemplar Sedang Dipinjam</label>
           <select id="renewLoanSelect"></select>
         </div>
-        
+        <div class="field-group">
           <label for="renewDueDateInput">Tanggal Jatuh Tempo Baru (Kalender) *</label>
           <div class="date-row">
             <input type="date" id="renewDueDateInput" required />
@@ -1495,35 +1495,35 @@
       <p>Perbarui informasi bibliografi, ringkasan, format fisik/digital, jumlah eksemplar, atau gambar sampul koleksi.</p>
       <form id="editBookForm" class="modal-stack">
         <input type="hidden" id="editBookId" />
-        
+        <div class="field-group">
           <label for="editBookTitle">Judul Koleksi</label>
           <input type="text" id="editBookTitle" required />
         </div>
-        
+        <div class="field-group">
           <label for="editBookAuthor">Pengarang</label>
           <input type="text" id="editBookAuthor" required />
         </div>
-        
+        <div class="field-group">
           <label for="editBookCall">No. Panggil</label>
           <input type="text" id="editBookCall" required />
         </div>
-        
+        <div class="field-group">
           <label for="editBookCategory">Subjek / Kategori</label>
           <select id="editBookCategory" required></select>
         </div>
-        
+        <div class="field-group">
           <label for="editBookFormat">Format Koleksi</label>
           <select id="editBookFormat" required>
             <option value="Fisik">Buku Fisik</option>
             <option value="Digital">Buku Digital (E-Book)</option>
           </select>
         </div>
-        
+        <div class="field-group">
           <label for="editBookCopies">Jumlah Eksemplar</label>
           <input type="number" id="editBookCopies" min="1" max="500" required />
         </div>
-        
-          <label for="editBookSummary">Ringkasan Buku (Slide OPAC &amp; Katalog)</label>
+        <div class="field-group">
+          <label for="editBookSummary">Ringkasan Buku (Slide OPAC & Katalog)</label>
           <textarea id="editBookSummary" placeholder="Ringkasan singkat isi buku..."></textarea>
         </div>
         <div class="field-group" id="editEbookUrlGroup" style="display: none;">
@@ -1534,7 +1534,7 @@
           <label for="editBookEbookFile">Ganti Berkas Digital (Opsional)</label>
           <input type="file" id="editBookEbookFile" accept=".pdf,.epub,.txt,.html,application/pdf" />
         </div>
-        
+        <div class="field-group">
           <label for="editBookCoverFile">Ganti Gambar Sampul (Opsional)</label>
           <input type="file" id="editBookCoverFile" accept="image/*" />
         </div>
@@ -1564,11 +1564,11 @@
       </div>
 
       <form id="staffLoginForm" class="modal-stack">
-        
+        <div class="field-group">
           <label for="staffLoginUser">Username Pustakawan</label>
           <input type="text" id="staffLoginUser" placeholder="" required />
         </div>
-        
+        <div class="field-group">
           <label for="staffLoginPass">Password</label>
           <input type="password" id="staffLoginPass" placeholder="" required />
         </div>
@@ -1580,7 +1580,7 @@
       </form>
 
       <form id="memberLoginForm" class="modal-stack" style="display: none;">
-        
+        <div class="field-group">
           <label for="memberLoginCode">NISN (No. Anggota)</label>
           <input type="text" id="memberLoginCode" placeholder="" required />
         </div>
@@ -1612,14 +1612,14 @@
           <input
             type="text"
             id="regMemberClassSearch"
-            placeholder="Ketik untuk mencari kelas (mis. X3, MIPA 2, IPS 4)..."
+            placeholder="Ketik untuk mencari kelas (mis. X3, IPA 2, IPS 4)..."
             autocomplete="off"
-            required
           />
-          <detalist id= "regMemberClass">
+          <select id="regMemberClass" required>
             <option value="X1">X1</option>
             <option value="X2">X2</option>
-            <option value="X3">X4</option>
+            <option value="X3">X3</option>
+            <option value="X4">X4</option>
             <option value="X5">X5</option>
             <option value="X6">X6</option>
             <option value="X7">X7</option>
@@ -1630,13 +1630,13 @@
             <option value="XI IPS 2">XI IPS 2</option>
             <option value="XI IPS 3">XI IPS 3</option>
             <option value="XI IPS 4">XI IPS 4</option>
-            <option value="XI MIPA 1">XI MIPA 1</option>
-            <option value="XI MIPA 2">XI MIPA 2</option>
-            <option value="XI MIPA 3">XI MIPA 3</option>
-            <option value="XI MIPA 4">XI MIPA 4</option>
-            <option value="XI MIPA 5">XI MIPA 5</option>
-            <option value="XI MIPA 6">XI MIPA 6</option>
-          </detalist>
+            <option value="XI IPA 1">XI IPA 1</option>
+            <option value="XI IPA 2">XI IPA 2</option>
+            <option value="XI IPA 3">XI IPA 3</option>
+            <option value="XI IPA 4">XI IPA 4</option>
+            <option value="XI IPA 5">XI IPA 5</option>
+            <option value="XI IPA 6">XI IPA 6</option>
+          </select>
         </div>
         <div class="field-group">
           <label for="regMemberType">Jenis Keanggotaan *</label>
@@ -1655,11 +1655,11 @@
           <input type="text" id="regMemberPin" placeholder="1234" />
         </div>
         <div class="terms-box">
-          <strong>Syarat &amp; Ketentuan Keanggotaan:</strong> Anggota menjaga keutuhan koleksi perpustakaan, mengembalikan koleksi tepat waktu sesuai tanggal jatuh tempo, memenuhi ketentuan denda keterlambatan yang berlaku, dan menunggu konfirmasi persetujuan dari admin/pustakawan sebelum dapat login dan meminjam buku.
+          <strong>Syarat & Ketentuan Keanggotaan:</strong> Anggota menjaga keutuhan koleksi perpustakaan, mengembalikan koleksi tepat waktu sesuai tanggal jatuh tempo, memenuhi ketentuan denda keterlambatan yang berlaku, dan menunggu konfirmasi persetujuan dari admin/pustakawan sebelum dapat login dan meminjam buku.
         </div>
         <label class="checkbox-row">
           <input type="checkbox" id="regAgreeTermsInput" required />
-          <span>Saya menyetujui syarat &amp; ketentuan keanggotaan dan bersedia dikonfirmasi oleh admin. *</span>
+          <span>Saya menyetujui syarat & ketentuan keanggotaan dan bersedia dikonfirmasi oleh admin. *</span>
         </label>
         <div class="button-group" style="justify-content: flex-end; margin-top: 0.25rem;">
           <button type="button" class="btn-reset cancel-modal-btn">Batal</button>
@@ -1694,35 +1694,54 @@
       "XI IPS 2",
       "XI IPS 3",
       "XI IPS 4",
-      "XI MIPA 1",
-      "XI MIPA 2",
-      "XI MIPA 3",
-      "XI MIPA 4",
-      "XI MIPA 5",
-      "XI MIPA 6",   
-      "XII IPS 1",
-      "XII IPS 2",
-      "XII IPS 3",
-      "XII IPS 4",
-      "XII MIPA 1",
-      "XII MIPA 2",
-      "XII MIPA 3",
-      "XII MIPA 4",
-      "XII MIPA 5",
-      "XII MIPA 6"
+      "XI IPA 1",
+      "XI IPA 2",
+      "XI IPA 3",
+      "XI IPA 4",
+      "XI IPA 5",
+      "XI IPA 6"
     ];
 
+    function renderFilteredRegClassOptions(query = "") {
+      const selectEl = document.getElementById("regMemberClass");
+      if (!selectEl) return;
+
+      const q = String(query || "").trim().toLowerCase();
+      const prevSelected = selectEl.value;
+      const matches = q
+        ? ALL_REG_CLASS_OPTIONS.filter((cls) => cls.toLowerCase().includes(q))
+        : [...ALL_REG_CLASS_OPTIONS];
+
+      if (matches.length === 0) {
+        selectEl.innerHTML = `<option value="">-- Kelas tidak ditemukan --</option>`;
+        return;
+      }
+
+      selectEl.innerHTML = matches
+        .map((cls) => `<option value="${escapeHtml(cls)}">${escapeHtml(cls)}</option>`)
+        .join("");
+
+      if (matches.includes(prevSelected)) {
+        selectEl.value = prevSelected;
+      } else {
+        selectEl.value = matches[0];
+      }
+    }
+
     function resetRegClassSearchFilter() {
-      const classInput = document.getElementById("regMemberClass");
-      if (classInput) {
-        classInput.value = "X1";
+      const searchInput = document.getElementById("regMemberClassSearch");
+      if (searchInput) searchInput.value = "";
+      renderFilteredRegClassOptions("");
+      const selectEl = document.getElementById("regMemberClass");
+      if (selectEl && ALL_REG_CLASS_OPTIONS.includes("X1")) {
+        selectEl.value = "X1";
       }
     }
 
     document.getElementById("regMemberClassSearch")?.addEventListener("input", (e) => {
       renderFilteredRegClassOptions(e.target.value);
     });
-    
+
     function createDefaultLogoDataUrl() {
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
@@ -2505,7 +2524,7 @@
       document.getElementById("memberLoginPin").value = "";
       document.getElementById("regMemberCode").value = "";
       document.getElementById("regMemberName").value = "";
-      document.getElementById("regMemberClass").value = "X1";
+      resetRegClassSearchFilter();
       document.getElementById("regMemberType").value = "Siswa / Mahasiswa";
       document.getElementById("regMemberContact").value = "";
       document.getElementById("regMemberPin").value = "";
@@ -4419,114 +4438,114 @@
     });
 
     renderAll();
-  </script> 
+  </script>
   <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-  import {
-    getFirestore,
-    doc,
-    getDoc,
-    setDoc,
-    onSnapshot
-  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyBUiXD6MvJJ7qxoNu6328eXHu-wxX7nzzA",
-    authDomain: "perpus-d59df.firebaseapp.com",
-    projectId: "perpus-d59df",
-    storageBucket: "perpus-d59df.firebasestorage.app",
-    messagingSenderId: "596826877484",
-    appId: "1:596826877484:web:c981a92a8003cde57aab89",
-    measurementId: "G-HN47RH52NE"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const stateDocRef = doc(db, "perpustakaan_opac", "state_utama");
-
-  let isApplyingRemoteSnapshot = false;
-
-  function hasOpenModal() {
-    return Boolean(document.querySelector(".modal-backdrop.show"));
-  }
-
-  function normalizeRemoteState(raw = {}) {
-    const rawBooks = Array.isArray(raw.books) ? raw.books : DEFAULT_STATE.books;
-    const rawMembers = Array.isArray(raw.members) ? raw.members : DEFAULT_STATE.members;
-    const rawHistory = Array.isArray(raw.history) ? raw.history : DEFAULT_STATE.history;
-
-    return {
-      categories: Array.isArray(raw.categories)
-        ? raw.categories
-        : [...DEFAULT_STATE.categories],
-      staffAccounts:
-        Array.isArray(raw.staffAccounts) && raw.staffAccounts.length > 0
-          ? raw.staffAccounts
-          : [...DEFAULT_STATE.staffAccounts],
-      rules: { ...DEFAULT_STATE.rules, ...(raw.rules || {}) },
-      theme: mergeThemeSafely(raw.theme),
-      books: rawBooks.map(normalizeBook),
-      members: rawMembers.map(normalizeMember),
-      history: rawHistory.map(normalizeHistoryItem)
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyBUiXD6MvJJ7qxoNu6328eXHu-wxX7nzzA",
+      authDomain: "perpus-d59df.firebaseapp.com",
+      projectId: "perpus-d59df",
+      storageBucket: "perpus-d59df.firebasestorage.app",
+      messagingSenderId: "596826877484",
+      appId: "1:596826877484:web:c981a92a8003cde57aab89",
+      measurementId: "G-HN47RH52NE"
     };
-  }
 
-  window.saveState = async function saveStateToCloud(data) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    if (isApplyingRemoteSnapshot) return;
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const stateDocRef = doc(db, "perpustakaan_opac", "state_utama");
 
-    try {
-      await setDoc(
-        stateDocRef,
-        {
-          ...data,
-          updatedAt: new Date().toISOString()
-        },
-        { merge: false }
-      );
-    } catch (err) {
-      console.error("Gagal menyinkronkan data ke Firestore:", err);
-    }
-  };
+    let isApplyingRemoteSnapshot = false;
 
-  async function initRealtimeSync() {
-    try {
-      const snap = await getDoc(stateDocRef);
-      if (!snap.exists()) {
-        await setDoc(stateDocRef, {
-          ...state,
-          updatedAt: new Date().toISOString()
-        });
-      }
-    } catch (err) {
-      console.warn("Memakai cache lokal sementara, cek Firestore Database / Rules:", err);
+    function hasOpenModal() {
+      return Boolean(document.querySelector(".modal-backdrop.show"));
     }
 
-    onSnapshot(stateDocRef, (snapshot) => {
-      if (!snapshot.exists()) return;
-      const incoming = snapshot.data();
+    function normalizeRemoteState(raw = {}) {
+      const rawBooks = Array.isArray(raw.books) ? raw.books : DEFAULT_STATE.books;
+      const rawMembers = Array.isArray(raw.members) ? raw.members : DEFAULT_STATE.members;
+      const rawHistory = Array.isArray(raw.history) ? raw.history : DEFAULT_STATE.history;
 
-      isApplyingRemoteSnapshot = true;
+      return {
+        categories: Array.isArray(raw.categories)
+          ? raw.categories
+          : [...DEFAULT_STATE.categories],
+        staffAccounts:
+          Array.isArray(raw.staffAccounts) && raw.staffAccounts.length > 0
+            ? raw.staffAccounts
+            : [...DEFAULT_STATE.staffAccounts],
+        rules: { ...DEFAULT_STATE.rules, ...(raw.rules || {}) },
+        theme: mergeThemeSafely(raw.theme),
+        books: rawBooks.map(normalizeBook),
+        members: rawMembers.map(normalizeMember),
+        history: rawHistory.map(normalizeHistoryItem)
+      };
+    }
+
+    window.saveState = async function saveStateToCloud(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      if (isApplyingRemoteSnapshot) return;
+
       try {
-        state = normalizeRemoteState(incoming);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-
-        const slides = getSlidesList();
-        if (currentSlideIndex >= slides.length) {
-          currentSlideIndex = 0;
-        }
-
-        if (!hasOpenModal()) {
-          renderAll();
-        }
-      } finally {
-        isApplyingRemoteSnapshot = false;
+        await setDoc(
+          stateDocRef,
+          {
+            ...data,
+            updatedAt: new Date().toISOString()
+          },
+          { merge: false }
+        );
+      } catch (err) {
+        console.error("Gagal menyinkronkan data ke Firestore:", err);
       }
-    });
-  }
+    };
 
-  initRealtimeSync();
-</script>
+    async function initRealtimeSync() {
+      try {
+        const snap = await getDoc(stateDocRef);
+        if (!snap.exists()) {
+          await setDoc(stateDocRef, {
+            ...state,
+            updatedAt: new Date().toISOString()
+          });
+        }
+      } catch (err) {
+        console.warn("Memakai cache lokal sementara, cek Firestore Database / Rules:", err);
+      }
+
+      onSnapshot(stateDocRef, (snapshot) => {
+        if (!snapshot.exists()) return;
+        const incoming = snapshot.data();
+
+        isApplyingRemoteSnapshot = true;
+        try {
+          state = normalizeRemoteState(incoming);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+          const slides = getSlidesList();
+          if (currentSlideIndex >= slides.length) {
+            currentSlideIndex = 0;
+          }
+
+          if (!hasOpenModal()) {
+            renderAll();
+          }
+        } finally {
+          isApplyingRemoteSnapshot = false;
+        }
+      });
+    }
+
+    initRealtimeSync();
+  </script>
 </body>
 </html>
