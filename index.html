@@ -1164,7 +1164,7 @@
         <form id="addMemberForm" class="form-grid">
           <input type="text" id="memberCodeInput" placeholder="NISN (No. Anggota) *" required />
           <input type="text" id="memberNameInput" placeholder="Nama Lengkap *" required />
-          <input type="text" id="memberClassInput" placeholder="Kelas (mis. X IPA 1) *" required />
+          <input type="text" id="memberClassInput" placeholder="Kelas (mis. X MIPA 1) *" required />
           <select id="memberTypeInput" required>
             <option value="Siswa / Mahasiswa">Siswa / Mahasiswa</option>
             <option value="Dosen / Guru">Dosen / Guru</option>
@@ -1612,7 +1612,7 @@
           <input
             type="text"
             id="regMemberClassSearch"
-            placeholder="Ketik untuk mencari kelas (mis. X3, IPA 2, IPS 4)..."
+            placeholder="Ketik untuk mencari kelas (mis. X3, MIPA 2, IPS 4)..."
             autocomplete="off"
           />
           <select id= "regMemberClass" required>
@@ -1629,12 +1629,12 @@
             <option value="XI IPS 2">XI IPS 2</option>
             <option value="XI IPS 3">XI IPS 3</option>
             <option value="XI IPS 4">XI IPS 4</option>
-            <option value="XI IPA 1">XI IPA 1</option>
-            <option value="XI IPA 2">XI IPA 2</option>
-            <option value="XI IPA 3">XI IPA 3</option>
-            <option value="XI IPA 4">XI IPA 4</option>
-            <option value="XI IPA 5">XI IPA 5</option>
-            <option value="XI IPA 6">XI IPA 6</option>
+            <option value="XI MIPA 1">XI MIPA 1</option>
+            <option value="XI MIPA 2">XI MIPA 2</option>
+            <option value="XI MIPA 3">XI MIPA 3</option>
+            <option value="XI MIPA 4">XI MIPA 4</option>
+            <option value="XI MIPA 5">XI MIPA 5</option>
+            <option value="XI MIPA 6">XI MIPA 6</option>
           </select>
         </div>
         <div class="field-group">
@@ -1678,6 +1678,79 @@
     const STORAGE_KEY = "inlislite_v29_prototype";
     const SESSION_KEY = "inlislite_v29_session";
 
+    const ALL_REG_CLASS_OPTIONS = [
+      "X1",
+      "X2",
+      "X3",
+      "X4",
+      "X5",
+      "X6",
+      "X7",
+      "X8",
+      "X9",
+      "X10",
+      "XI IPS 1",
+      "XI IPS 2",
+      "XI IPS 3",
+      "XI IPS 4",
+      "XI MIPA 1",
+      "XI MIPA 2",
+      "XI MIPA 3",
+      "XI MIPA 4",
+      "XI MIPA 5",
+      "XI MIPA 6",   
+      "XII IPS 1",
+      "XII IPS 2",
+      "XII IPS 3",
+      "XII IPS 4",
+      "XII MIPA 1",
+      "XII MIPA 2",
+      "XII MIPA 3",
+      "XII MIPA 4",
+      "XII MIPA 5",
+      "XII MIPA 6"
+    ];
+
+    function renderFilteredRegClassOptions(query = "") {
+      const selectEl = document.getElementById("regMemberClass");
+      if (!selectEl) return;
+
+      const q = String(query || "").trim().toLowerCase();
+      const prevSelected = selectEl.value;
+      const matches = q
+        ? ALL_REG_CLASS_OPTIONS.filter((cls) => cls.toLowerCase().includes(q))
+        : [...ALL_REG_CLASS_OPTIONS];
+
+      if (matches.length === 0) {
+        selectEl.innerHTML = `<option value="">-- Kelas tidak ditemukan --</option>`;
+        return;
+      }
+
+      selectEl.innerHTML = matches
+        .map((cls) => `<option value="${escapeHtml(cls)}">${escapeHtml(cls)}</option>`)
+        .join("");
+
+      if (matches.includes(prevSelected)) {
+        selectEl.value = prevSelected;
+      } else {
+        selectEl.value = matches[0];
+      }
+    }
+
+    function resetRegClassSearchFilter() {
+      const searchInput = document.getElementById("regMemberClassSearch");
+      if (searchInput) searchInput.value = "";
+      renderFilteredRegClassOptions("");
+      const selectEl = document.getElementById("regMemberClass");
+      if (selectEl && ALL_REG_CLASS_OPTIONS.includes("X1")) {
+        selectEl.value = "X1";
+      }
+    }
+
+    document.getElementById("regMemberClassSearch")?.addEventListener("input", (e) => {
+      renderFilteredRegClassOptions(e.target.value);
+    });
+    
     function createDefaultLogoDataUrl() {
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
