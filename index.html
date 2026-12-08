@@ -1069,14 +1069,14 @@
           <input type="text" id="bookAuthorInput" placeholder="Pengarang *" required />
           <input type="text" id="bookCallInput" placeholder="No. Panggil (mis. 025.3 RIN p)" required />
           <select id="bookCategoryInput" required></select>
-          <div class="field-group">
+          
             <label for="bookFormatInput">Format Koleksi *</label>
             <select id="bookFormatInput" required>
               <option value="Fisik">Buku Fisik</option>
               <option value="Digital">Buku Digital (E-Book)</option>
             </select>
           </div>
-          <div class="field-group">
+          
             <label for="bookCopiesInput">Jumlah Eksemplar *</label>
             <input type="number" id="bookCopiesInput" min="1" max="500" value="1" required />
           </div>
@@ -1092,7 +1092,7 @@
             <label for="bookEbookFileInput">Berkas Digital / PDF / EPUB (Opsional)</label>
             <input type="file" id="bookEbookFileInput" accept=".pdf,.epub,.txt,.html,application/pdf" />
           </div>
-          <div class="field-group">
+          
             <label for="bookCoverFileInput">Gambar Sampul (Opsional)</label>
             <input type="file" id="bookCoverFileInput" accept="image/*" />
           </div>
@@ -1225,13 +1225,13 @@
         </div>
 
         <div class="history-filter-bar">
-          <div class="field-group">
+          
             <label for="historyClassFilter">Filter Kelas</label>
             <select id="historyClassFilter">
               <option value="ALL">Semua Kelas</option>
             </select>
           </div>
-          <div class="field-group">
+          
             <label for="historyCodeFilter">Filter NISN/No. Anggota</label>
             <input
               type="text"
@@ -1301,15 +1301,15 @@
       <section class="panel staff-only">
         <h2>Aturan Sirkulasi &amp; Denda Keterlambatan</h2>
         <form id="rulesForm" class="form-grid">
-          <div class="field-group">
+          
             <label for="maxLoansInput">Maks. Pinjaman per Anggota (Buku)</label>
             <input type="number" id="maxLoansInput" min="1" max="20" required />
           </div>
-          <div class="field-group">
+          
             <label for="loanDaysInput">Lama Pinjam Bawaan (Hari)</label>
             <input type="number" id="loanDaysInput" min="1" max="365" required />
           </div>
-          <div class="field-group">
+          
             <label for="finePerDayInput">Tarif Denda per Hari (Rp)</label>
             <input type="number" id="finePerDayInput" min="0" step="500" required />
           </div>
@@ -1322,39 +1322,39 @@
       <section class="panel staff-only">
         <h2>Penyesuaian Logo, Background, Nama &amp; Tema</h2>
         <form id="themeForm" class="form-grid">
-          <div class="field-group">
+          
             <label for="libNameInput">Nama Perpustakaan</label>
             <input type="text" id="libNameInput" required />
           </div>
-          <div class="field-group">
+          
             <label for="libSubtitleInput">Deskripsi / Tagline</label>
             <input type="text" id="libSubtitleInput" required />
           </div>
-          <div class="field-group">
+          
             <label for="libLogoFileInput">Logo di Samping Judul (Opsional)</label>
             <input type="file" id="libLogoFileInput" accept="image/*" />
           </div>
-          <div class="field-group">
+          
             <label for="primaryColorInput">Warna Utama</label>
             <input type="color" id="primaryColorInput" value="#0f4c81" />
           </div>
-          <div class="field-group">
+          
             <label for="accentColorInput">Warna Aksen (Tombol Pinjam)</label>
             <input type="color" id="accentColorInput" value="#e67e22" />
           </div>
-          <div class="field-group">
+          
             <label for="pageBgColorInput">Warna Background Halaman</label>
             <input type="color" id="pageBgColorInput" value="#f4f7fa" />
           </div>
-          <div class="field-group">
+          
             <label for="pageBgFileInput">Unggah Gambar Background Halaman</label>
             <input type="file" id="pageBgFileInput" accept="image/*" />
           </div>
-          <div class="field-group">
+          
             <label for="pageBgUrlInput">Atau URL / CSS Gradient Background Halaman</label>
             <input type="text" id="pageBgUrlInput" placeholder="https://.../bg.jpg atau linear-gradient(...)" />
           </div>
-          <div class="field-group">
+          
             <label for="pageBgModeInput">Mode Tampilan Background Halaman</label>
             <select id="pageBgModeInput">
               <option value="cover">Penuh (Cover)</option>
@@ -1362,15 +1362,15 @@
               <option value="stretch">Sesuai Ukuran (Stretch)</option>
             </select>
           </div>
-          <div class="field-group">
+          
             <label for="cardAlphaInput">Kepekatan Panel (<span id="cardAlphaValue">96%</span>)</label>
             <input type="range" id="cardAlphaInput" min="0.75" max="1" step="0.01" value="0.96" />
           </div>
-          <div class="field-group">
+          
             <label for="headerBgFileInput">Unggah Gambar Background Header</label>
             <input type="file" id="headerBgFileInput" accept="image/*" />
           </div>
-          <div class="field-group">
+          
             <label for="headerBgUrlInput">Atau URL / CSS Gradient Header (Opsional)</label>
             <input type="text" id="headerBgUrlInput" placeholder="Kosongkan untuk gradasi warna tema" />
           </div>
@@ -1426,7 +1426,7 @@
       <p id="loanModalBookInfo">Pilih peminjam dan tentukan tanggal pinjam serta jatuh tempo melalui kalender.</p>
       <form id="loanForm" class="modal-stack">
         <input type="hidden" id="loanBookId" />
-        <div class="field-group">
+        
           <label for="loanMemberSelect">Pilih Anggota Terdaftar (NISN &amp; Kelas)</label>
           <select id="loanMemberSelect"></select>
         </div>
@@ -1442,14 +1442,14 @@
           <label for="loanCustomCodeInput">NISN/No. Anggota Manual</label>
           <input type="text" id="loanCustomCodeInput" placeholder="Masukkan NISN atau No. Anggota..." />
         </div>
-        <div class="field-group">
+        
           <label for="loanStartDateInput">Tanggal Pinjam (Kalender) *</label>
           <div class="date-row">
             <input type="date" id="loanStartDateInput" required />
             <button type="button" id="loanStartTodayBtn" class="btn-reset btn-sm">Hari Ini</button>
           </div>
         </div>
-        <div class="field-group">
+        
           <label for="loanDueDateInput">Tanggal Jatuh Tempo (Kalender) *</label>
           <div class="date-row">
             <input type="date" id="loanDueDateInput" required />
@@ -1470,11 +1470,11 @@
       <p id="renewModalBookInfo">Pilih eksemplar yang dipinjam dan tentukan tanggal jatuh tempo baru melalui kalender.</p>
       <form id="renewForm" class="modal-stack">
         <input type="hidden" id="renewBookId" />
-        <div class="field-group">
+        
           <label for="renewLoanSelect">Eksemplar Sedang Dipinjam</label>
           <select id="renewLoanSelect"></select>
         </div>
-        <div class="field-group">
+        
           <label for="renewDueDateInput">Tanggal Jatuh Tempo Baru (Kalender) *</label>
           <div class="date-row">
             <input type="date" id="renewDueDateInput" required />
@@ -1495,34 +1495,34 @@
       <p>Perbarui informasi bibliografi, ringkasan, format fisik/digital, jumlah eksemplar, atau gambar sampul koleksi.</p>
       <form id="editBookForm" class="modal-stack">
         <input type="hidden" id="editBookId" />
-        <div class="field-group">
+        
           <label for="editBookTitle">Judul Koleksi</label>
           <input type="text" id="editBookTitle" required />
         </div>
-        <div class="field-group">
+        
           <label for="editBookAuthor">Pengarang</label>
           <input type="text" id="editBookAuthor" required />
         </div>
-        <div class="field-group">
+        
           <label for="editBookCall">No. Panggil</label>
           <input type="text" id="editBookCall" required />
         </div>
-        <div class="field-group">
+        
           <label for="editBookCategory">Subjek / Kategori</label>
           <select id="editBookCategory" required></select>
         </div>
-        <div class="field-group">
+        
           <label for="editBookFormat">Format Koleksi</label>
           <select id="editBookFormat" required>
             <option value="Fisik">Buku Fisik</option>
             <option value="Digital">Buku Digital (E-Book)</option>
           </select>
         </div>
-        <div class="field-group">
+        
           <label for="editBookCopies">Jumlah Eksemplar</label>
           <input type="number" id="editBookCopies" min="1" max="500" required />
         </div>
-        <div class="field-group">
+        
           <label for="editBookSummary">Ringkasan Buku (Slide OPAC &amp; Katalog)</label>
           <textarea id="editBookSummary" placeholder="Ringkasan singkat isi buku..."></textarea>
         </div>
@@ -1534,7 +1534,7 @@
           <label for="editBookEbookFile">Ganti Berkas Digital (Opsional)</label>
           <input type="file" id="editBookEbookFile" accept=".pdf,.epub,.txt,.html,application/pdf" />
         </div>
-        <div class="field-group">
+        
           <label for="editBookCoverFile">Ganti Gambar Sampul (Opsional)</label>
           <input type="file" id="editBookCoverFile" accept="image/*" />
         </div>
@@ -1564,11 +1564,11 @@
       </div>
 
       <form id="staffLoginForm" class="modal-stack">
-        <div class="field-group">
+        
           <label for="staffLoginUser">Username Pustakawan</label>
           <input type="text" id="staffLoginUser" placeholder="" required />
         </div>
-        <div class="field-group">
+        
           <label for="staffLoginPass">Password</label>
           <input type="password" id="staffLoginPass" placeholder="" required />
         </div>
@@ -1580,7 +1580,7 @@
       </form>
 
       <form id="memberLoginForm" class="modal-stack" style="display: none;">
-        <div class="field-group">
+        
           <label for="memberLoginCode">NISN (No. Anggota)</label>
           <input type="text" id="memberLoginCode" placeholder="" required />
         </div>
@@ -1635,7 +1635,7 @@
             <option value="XI MIPA 4">XI MIPA 4</option>
             <option value="XI MIPA 5">XI MIPA 5</option>
             <option value="XI MIPA 6">XI MIPA 6</option>
-          </select>
+          </detalist>
         </div>
         <div class="field-group">
           <label for="regMemberType">Jenis Keanggotaan *</label>
@@ -1711,39 +1711,10 @@
       "XII MIPA 6"
     ];
 
-    function renderFilteredRegClassOptions(query = "") {
-      const selectEl = document.getElementById("regMemberClass");
-      if (!selectEl) return;
-
-      const q = String(query || "").trim().toLowerCase();
-      const prevSelected = selectEl.value;
-      const matches = q
-        ? ALL_REG_CLASS_OPTIONS.filter((cls) => cls.toLowerCase().includes(q))
-        : [...ALL_REG_CLASS_OPTIONS];
-
-      if (matches.length === 0) {
-        selectEl.innerHTML = `<option value="">-- Kelas tidak ditemukan --</option>`;
-        return;
-      }
-
-      selectEl.innerHTML = matches
-        .map((cls) => `<option value="${escapeHtml(cls)}">${escapeHtml(cls)}</option>`)
-        .join("");
-
-      if (matches.includes(prevSelected)) {
-        selectEl.value = prevSelected;
-      } else {
-        selectEl.value = matches[0];
-      }
-    }
-
     function resetRegClassSearchFilter() {
-      const searchInput = document.getElementById("regMemberClassSearch");
-      if (searchInput) searchInput.value = "";
-      renderFilteredRegClassOptions("");
-      const selectEl = document.getElementById("regMemberClass");
-      if (selectEl && ALL_REG_CLASS_OPTIONS.includes("X1")) {
-        selectEl.value = "X1";
+      const classInput = document.getElementById("regMemberClass");
+      if (classInput) {
+        classInput.value = "X1";
       }
     }
 
