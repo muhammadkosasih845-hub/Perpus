@@ -1566,11 +1566,11 @@
       <form id="staffLoginForm" class="modal-stack">
         <div class="field-group">
           <label for="staffLoginUser">Username Pustakawan</label>
-          <input type="text" id="staffLoginUser" placeholder="admin" required />
+          <input type="text" id="staffLoginUser" placeholder="" required />
         </div>
         <div class="field-group">
           <label for="staffLoginPass">Password</label>
-          <input type="password" id="staffLoginPass" placeholder="admin123" required />
+          <input type="password" id="staffLoginPass" placeholder="" required />
         </div>
         <div class="button-group" style="justify-content: flex-end; margin-top: 0.25rem;">
           <button type="button" class="btn-reset cancel-modal-btn">Batal</button>
@@ -1582,11 +1582,11 @@
       <form id="memberLoginForm" class="modal-stack" style="display: none;">
         <div class="field-group">
           <label for="memberLoginCode">NISN (No. Anggota)</label>
-          <input type="text" id="memberLoginCode" placeholder="0061234567" required />
+          <input type="text" id="memberLoginCode" placeholder="" required />
         </div>
         <div class="field-group">
           <label for="memberLoginPin">PIN / Password Anggota</label>
-          <input type="password" id="memberLoginPin" placeholder="1234" required />
+          <input type="password" id="memberLoginPin" placeholder="" required />
         </div>
         <div class="button-group" style="justify-content: space-between; align-items: center; margin-top: 0.25rem;">
           <button type="button" id="jumpToRegisterBtn" class="btn-reset btn-sm">Belum punya akun? Daftar</button>
@@ -1609,7 +1609,26 @@
         </div>
         <div class="field-group">
           <label for="regMemberClass">Kelas *</label>
-          <input type="text" id="regMemberClass" placeholder="Mis. VIII B / XI RPL 1" required />
+          <select id= "regMemberClass" required>
+            <option value="X1">X1</option>
+            <option value="X2">X2</option>
+            <option value="X3">X4</option>
+            <option value="X5">X5</option>
+            <option value="X6">X6</option>
+            <option value="X7">X7</option>
+            <option value="X8">X8</option>
+            <option value="X9">X9</option>
+            <option value="X10">X10</option>
+            <option value="XI IPS 1">XI IPS 1</option>
+            <option value="XI IPS 2">XI IPS 2</option>
+            <option value="XI IPS 3">XI IPS 3</option>
+            <option value="XI IPS 4">XI IPS 4</option>
+            <option value="XI IPA 1">XI IPS 1</option>
+            <option value="XI IPS 2">XI IPS 2</option>
+            <option value="XI IPS 3">XI IPS 3</option>
+            <option value="XI IPS 4">XI IPS 4</option>
+            <option value="XI IPS 5">XI IPS 5</option>
+            <option value="XI IPS 6">XI IPS 6</option>
         </div>
         <div class="field-group">
           <label for="regMemberType">Jenis Keanggotaan *</label>
