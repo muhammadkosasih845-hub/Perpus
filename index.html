@@ -984,7 +984,6 @@
         </div>
       </div>
       <div class="header-right">
-        <span class="badge-info" id="ruleBadge">Maks. 3 pinjam • Pinjam 7 hari • Denda Rp 1.000/hari</span>
         <span class="badge-info" id="roleBadge">Mode: Pengunjung (OPAC)</span>
         <button type="button" id="openLoginBtn" class="btn-light btn-sm">Login</button>
         <button type="button" id="logoutBtn" class="btn-reset btn-sm" style="display: none;">Logout</button>
@@ -1171,7 +1170,7 @@
         <form id="addMemberForm" class="form-grid">
           <input type="text" id="memberCodeInput" placeholder="NISN (No. Anggota) *" required />
           <input type="text" id="memberNameInput" placeholder="Nama Lengkap *" required />
-          <input type="text" id="memberClassInput" placeholder="Kelas (mis. X IPA 1) *" required />
+          <input type="text" id="memberClassInput" placeholder="Kelas (mis. X MIPA 1) *" required />
           <select id="memberTypeInput" required>
             <option value="Siswa / Mahasiswa">Siswa / Mahasiswa</option>
             <option value="Dosen / Guru">Dosen / Guru</option>
@@ -1619,7 +1618,7 @@
           <input
             type="text"
             id="regMemberClassSearch"
-            placeholder="Ketik untuk mencari kelas (mis. X3, IPA 2, IPS 4)..."
+            placeholder="Ketik untuk mencari kelas (mis. X3, MIPA 2, IPS 4)..."
             autocomplete="off"
           />
           <select id="regMemberClass" required>
@@ -1637,12 +1636,23 @@
             <option value="XI IPS 2">XI IPS 2</option>
             <option value="XI IPS 3">XI IPS 3</option>
             <option value="XI IPS 4">XI IPS 4</option>
-            <option value="XI IPA 1">XI IPA 1</option>
-            <option value="XI IPA 2">XI IPA 2</option>
-            <option value="XI IPA 3">XI IPA 3</option>
-            <option value="XI IPA 4">XI IPA 4</option>
-            <option value="XI IPA 5">XI IPA 5</option>
-            <option value="XI IPA 6">XI IPA 6</option>
+            <option value="XI MIPA 1">XI MIPA 1</option>
+            <option value="XI MIPA 2">XI MIPA 2</option>
+            <option value="XI MIPA 3">XI MIPA 3</option>
+            <option value="XI MIPA 4">XI MIPA 4</option>
+            <option value="XI MIPA 5">XI MIPA 5</option>
+            <option value="XI MIPA 6">XI MIPA 6</option>
+            <option value="XII IPS 1">XII IPS 1</option>
+            <option value="XII IPS 2">XII IPS 2</option>
+            <option value="XII IPS 3">XII IPS 3</option>
+            <option value="XII IPS 4">XII IPS 4</option>
+            <option value="XII MIPA 1">XII MIPA 1</option>
+            <option value="XII MIPA 2">XII MIPA 2</option>
+            <option value="XII MIPA 3">XII MIPA 3</option>
+            <option value="XII MIPA 4">XII MIPA 4</option>
+            <option value="XII MIPA 5">XII MIPA 5</option>
+            <option value="XII MIPA 6">XII MIPA 6</option>
+            
           </select>
         </div>
         <div class="field-group">
@@ -1729,12 +1739,22 @@
       "XI IPS 2",
       "XI IPS 3",
       "XI IPS 4",
-      "XI IPA 1",
-      "XI IPA 2",
-      "XI IPA 3",
-      "XI IPA 4",
-      "XI IPA 5",
-      "XI IPA 6"
+      "XI MIPA 1",
+      "XI MIPA 2",
+      "XI MIPA 3",
+      "XI MIPA 4",
+      "XI MIPA 5",
+      "XI MIPA 6",
+      "XII IPS 1",
+      "XII IPS 2",
+      "XII IPS 3",
+      "XII IPS 4",
+      "XII MIPA 1",
+      "XII MIPA 2",
+      "XII MIPA 3",
+      "XII MIPA 4",
+      "XII MIPA 5",
+      "XII MIPA 6"
     ];
 
     function renderFilteredRegClassOptions(query = "") {
@@ -2593,7 +2613,7 @@
 
       document.getElementById("loanBookId").value = String(book.id);
       document.getElementById("loanModalBookInfo").textContent =
-        `Koleksi: "${book.title}" (${getAvailableCopies(book)} eksemplar tersedia • Maks. ${maxLoans} pinjaman/anggota)`;
+        `Koleksi: "${book.title}" (${getAvailableCopies(book)} eksemplar tersedia • . ${maxLoans} pinjaman/anggota)`;
 
       const memberSelect = document.getElementById("loanMemberSelect");
       const optionsHtml = state.members.map((m, idx) => {
@@ -2669,7 +2689,7 @@
         className = document.getElementById("loanCustomClassInput").value.trim() || "-";
         memberCode = normalizeNisn(document.getElementById("loanCustomCodeInput").value) || "-";
         if (book.format !== "Digital" && memberCode !== "-" && countActiveLoansForMember(memberCode) >= maxLoans) {
-          alert(`NISN ${memberCode} sudah mencapai batas maksimal ${maxLoans} buku yang sedang dipinjam.`);
+          alert(`NISN ${memberCode} sudah mencapai batas imal ${maxLoans} buku yang sedang dipinjam.`);
           return;
         }
       } else {
