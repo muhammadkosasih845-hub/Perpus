@@ -1069,7 +1069,19 @@
       </section>
 
       <section class="panel staff-only">
-        <h2>Tambah Koleksi Baru (Fisik & Buku Digital)</h2>
+        <div class="actions-row">
+          <h2 style="margin-bottom: 0;">Tambah Koleksi Baru (Fisik & Buku Digital)</h2>
+          <div class="button-group">
+            <button type="button" id="downloadBookTemplateBtn" class="btn-reset btn-sm">Unduh Template Excel (.XLSX)</button>
+            <label class="btn-success btn-sm" style="cursor: pointer; display: inline-flex; align-items: center; margin: 0;">
+              Import dari Excel (.XLSX / .XLS / .CSV)
+              <input type="file" id="importBooksExcelInput" accept=".xlsx,.xls,.csv" style="display: none;" />
+            </label>
+          </div>
+        </div>
+        <p class="notice" style="margin-top: 0; margin-bottom: 0.85rem;">
+          Kolom Excel yang didukung: <code>Judul</code> (atau <code>title</code>), <code>Pengarang</code> (atau <code>author</code>), <code>No. Panggil</code> (atau <code>callNumber</code>), <code>Kategori</code> / <code>Subjek</code>, <code>Format</code> (<code>Fisik</code> atau <code>Digital</code>/<code>E-Book</code>), <code>Eksemplar</code> / <code>Jumlah</code>, <code>Ringkasan</code>, dan <code>URL E-Book</code>.
+        </p>
         <form id="addBookForm" class="form-grid">
           <input type="text" id="bookTitleInput" placeholder="Judul Koleksi *" required />
           <input type="text" id="bookAuthorInput" placeholder="Pengarang *" required />
@@ -3236,8 +3248,11 @@
       document.getElementById("headerSubtitle").textContent = t.subtitle;
       document.getElementById("headerLogoImg").src = t.logo || createDefaultLogoDataUrl();
       document.title = t.name;
-      document.getElementById("ruleBadge").textContent =
-        `Maks. ${maxLoans} pinjam • Pinjam ${state.rules.loanDays} hari • Denda ${formatRupiah(state.rules.finePerDay)}/hari`;
+      const ruleBadgeEl = document.getElementById("ruleBadge");
+      if (ruleBadgeEl) {
+        ruleBadgeEl.textContent =
+          `Maks. ${maxLoans} pinjam • Pinjam ${state.rules.loanDays} hari • Denda ${formatRupiah(state.rules.finePerDay)}/hari`;
+      }
 
       document.getElementById("maxLoansInput").value = maxLoans;
       document.getElementById("loanDaysInput").value = state.rules.loanDays;
@@ -4286,6 +4301,205 @@
       document.getElementById("bookCopiesInput").value = "1";
       toggleAddEbookFields();
       renderAll();
+    });
+
+    function normalizeImportedFormat(rawVal) {
+      const val = String(rawVal || "").trim().toLowerCase();
+      if (["digital", "ebook", "e-book", "buku digital", "elektronik", "online"].includes(val)) {
+        return "Digital";
+      }
+      return "Fisik";
+    }
+
+    function pickCellValue(row, keys) {
+      const entries = Object.entries(row || {});
+      for (const key of keys) {
+        const target = key.toLowerCase().replace(/[^a-z0-9]/g, "");
+        for (const [colKey, cellVal] of entries) {
+          const normCol = String(colKey || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+          if (normCol === target && cellVal !== undefined && cellVal !== null && String(cellVal).trim() !== "") {
+            return String(cellVal).trim();
+          }
+        }
+      }
+      return "";
+    }
+
+    document.getElementById("downloadBookTemplateBtn")?.addEventListener("click", () => {
+      if (!requireStaff()) return;
+      const sampleRows = [
+        {
+          "Judul": "Algoritma dan Pemrograman Dasar",
+          "Pengarang": "Dr. Andi Wijaya",
+          "No. Panggil": "005.1 AND a",
+          "Kategori": "Teknologi Informasi",
+          "Format": "Fisik",
+          "Eksemplar": 3,
+          "Ringkasan": "Pengantar logika pemrograman, struktur data dasar, dan penyelesaian masalah komputasi.",
+          "URL E-Book": ""
+        },
+        {
+          "Judul": "Panduan Riset Perpustakaan Modern",
+          "Pengarang": "Nadia Pratama, M.Si.",
+          "No. Panggil": "EB 025.5 NAD p",
+          "Kategori": "Ilmu Perpustakaan",
+          "Format": "Digital",
+          "Eksemplar": 5,
+          "Ringkasan": "E-Book panduan metodologi penelusuran sumber ilmiah dan manajemen referensi digital.",
+          "URL E-Book": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+        }
+      ];
+
+      if (typeof XLSX !== "undefined" && XLSX.utils && XLSX.writeFile) {
+        const wb = XLSX.utils.book_new();
+        const ws = XLSX.utils.json_to_sheet(sampleRows);
+        XLSX.utils.book_append_sheet(wb, ws, "Koleksi");
+        XLSX.writeFile(wb, "template-import-koleksi.xlsx");
+      } else {
+        const headers = Object.keys(sampleRows[0]);
+        const csvLines = [
+          headers.map((h) => `"${h}"`).join(","),
+          ...sampleRows.map((r) =>
+            headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(",")
+          )
+        ];
+        downloadBlob("\uFEFF" + csvLines.join("\n"), "template-import-koleksi.csv", "text/csv;charset=utf-8;");
+      }
+    });
+
+    document.getElementById("importBooksExcelInput")?.addEventListener("change", async (e) => {
+      if (!requireStaff()) {
+        e.target.value = "";
+        return;
+      }
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      try {
+        if (typeof XLSX === "undefined" || !XLSX.read) {
+          alert("Pustaka pembaca Excel (SheetJS) belum termuat. Periksa koneksi internet lalu coba lagi.");
+          e.target.value = "";
+          return;
+        }
+
+        const buffer = await file.arrayBuffer();
+        const workbook = XLSX.read(buffer, { type: "array" });
+        const firstSheetName = workbook.SheetNames?.[0];
+        if (!firstSheetName) {
+          alert("Sheet di dalam berkas Excel tidak ditemukan.");
+          e.target.value = "";
+          return;
+        }
+
+        const worksheet = workbook.Sheets[firstSheetName];
+        const rows = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+        if (!Array.isArray(rows) || rows.length === 0) {
+          alert("Tidak ada baris data koleksi yang ditemukan pada berkas.");
+          e.target.value = "";
+          return;
+        }
+
+        const defaultCat = state.categories[0] || "Umum";
+        let addedCount = 0;
+        let skippedCount = 0;
+        let physicalCount = 0;
+        let digitalCount = 0;
+
+        rows.forEach((row, idx) => {
+          const title = pickCellValue(row, ["Judul", "Judul Koleksi", "Title", "Book Title", "Nama Buku"]);
+          const author = pickCellValue(row, ["Pengarang", "Penulis", "Author", "Creator"]);
+          const callNumber = pickCellValue(row, [
+            "No. Panggil",
+            "No Panggil",
+            "Nomor Panggil",
+            "Call Number",
+            "CallNo",
+            "Kode Buku"
+          ]) || `IMP-${String(idx + 1).padStart(3, "0")}`;
+
+          if (!title || !author) {
+            skippedCount += 1;
+            return;
+          }
+
+          const rawCategory = pickCellValue(row, ["Kategori", "Subjek", "Category", "Subject", "Jenis Buku"]);
+          const category = rawCategory || defaultCat;
+          if (rawCategory && !state.categories.some((c) => c.toLowerCase() === rawCategory.toLowerCase())) {
+            state.categories.push(rawCategory);
+          }
+
+          const rawFormat = pickCellValue(row, ["Format", "Format Koleksi", "Tipe", "Media", "Format Buku"]);
+          const format = normalizeImportedFormat(rawFormat);
+
+          const rawCopies = pickCellValue(row, [
+            "Jumlah Eksemplar",
+            "Eksemplar",
+            "Jumlah",
+            "Stok",
+            "Copies",
+            "Qty"
+          ]);
+          const parsedCopies = parseInt(String(rawCopies).replace(/[^0-9]/g, ""), 10);
+          const copies = Number.isFinite(parsedCopies) && parsedCopies > 0 ? Math.min(500, parsedCopies) : 1;
+
+          const summary = pickCellValue(row, ["Ringkasan", "Sinopsis", "Deskripsi", "Summary", "Abstrak"]);
+          const rawEbookUrl = pickCellValue(row, [
+            "URL E-Book",
+            "URL",
+            "Link E-Book",
+            "Tautan E-Book",
+            "Ebook URL",
+            "ebookUrl"
+          ]);
+          const ebookUrl = format === "Digital" ? isSafeEbookUrl(rawEbookUrl) || rawEbookUrl : "";
+
+          const cover = createCoverDataUrl(
+            title,
+            category,
+            state.theme.primary,
+            state.theme.accent,
+            format
+          );
+
+          state.books.unshift({
+            id: Date.now() + addedCount + Math.floor(Math.random() * 1000),
+            title,
+            author,
+            callNumber,
+            category,
+            format,
+            ebookUrl,
+            summary,
+            copies,
+            cover,
+            loans: []
+          });
+
+          addedCount += 1;
+          if (format === "Digital") {
+            digitalCount += 1;
+          } else {
+            physicalCount += 1;
+          }
+        });
+
+        if (addedCount > 0) {
+          currentSlideIndex = 0;
+          saveState(state);
+          renderAll();
+        }
+
+        alert(
+          `Import selesai: ${addedCount} koleksi berhasil ditambahkan (${physicalCount} Buku Fisik, ${digitalCount} Buku Digital/E-Book)` +
+            (skippedCount > 0 ? `
+${skippedCount} baris dilewati karena Judul atau Pengarang kosong.` : "")
+        );
+      } catch (err) {
+        console.error("Gagal mengimpor data Excel:", err);
+        alert("Gagal membaca berkas Excel/CSV. Pastikan format berkas valid (.xlsx, .xls, atau .csv).");
+      } finally {
+        e.target.value = "";
+      }
     });
 
     document.getElementById("addMemberForm").addEventListener("submit", (e) => {
